@@ -19,14 +19,15 @@
 I'm a software engineer working on data analysis, machine learning and the systems around them.
 Most of what I build ends up the same shape: data coming in, a model or some logic over it, a
 measurement of how well that works, and an API and a front end someone actually uses. In the
-projects below that means a change-risk model scored on held-out commits, a retrieval evaluation
-with a bootstrap interval on every metric, and SQL reports whose summaries are tested against their
-rows. I like working across all of it rather than owning one layer.
+projects below that means an audit of a published Census Bureau score against the 2020 returns, a
+change-risk model scored on held-out commits, a retrieval evaluation with a bootstrap interval on
+every metric, and SQL reports whose summaries are tested against their rows. I like working across
+all of it rather than owning one layer.
 
 Before my master's I spent January 2022 to August 2024 at HCLTech, contracted to Teradyne, and was
 promoted twice in two years. I got into data work there: I built the team's first Power BI
 dashboard on a SQL Server mirror of Jira, tracking defect velocity and backlog age, and later ran
-the defect dashboards in client-facing calls, where mean time to resolution and defect clusters by
+the defect dashboards in client reviews, where mean time to resolution and defect clusters by
 platform, module and instrument set code-review and staffing priorities. I also wrote the Python
 tooling that pulled call stacks out of crash dumps and compared profiler reports across nightly
 builds to flag memory and execution-time regressions. The codebase was the C++ and C#/.NET
@@ -84,8 +85,24 @@ Open to relocation anywhere in the US. Reach me at **roy4edu@gmail.com**.
 
 ## Projects
 
-Three have browser demos and one, CodeAtlas, has a written case study. The code for each is public,
-and every number below is reproduced by the tests or the evaluation script in its repository.
+Three have browser demos, CodeAtlas has a written case study and TractResponse has a results
+write-up. The code for each is public, and every number below is reproduced by the tests or the
+evaluation script in its repository.
+
+### [TractResponse](https://github.com/carlous-roy/TractResponse) · [results](https://github.com/carlous-roy/TractResponse/blob/main/docs/results.md)
+
+An independent audit of the Census Bureau's Low Response Score against 2020 Census return rates on
+53,415 tracts. Six public Census Bureau files (451 MB) are checked against a SHA-256 manifest and
+joined in DuckDB SQL, with data-contract checks and a count of what each join keeps. Gradient
+boosting trained only on pre-2020 data (71,427 training tracts) had the lowest error, RMSE 5.05
+percentage points against 5.27 for the published score and 5.54 for the 2010 rate carried forward,
+but it did not clearly beat the published score: the 95% state-bootstrap interval for the
+difference is -0.78 to +0.14, and the gain disappears with New York left out. Random-fold
+cross-validation on 2010 data gave RMSE 4.12 and state-grouped folds 4.51; the real 2020 error was
+5.05. The documents are rendered from the results files, with a check in CI. No connection to the
+Census Bureau. 147 tests, 99% coverage.
+
+`Python` `DuckDB (SQL)` `pandas` `scikit-learn` `SHAP` `pytest` `GitHub Actions`
 
 ### [DiffLens](https://github.com/carlous-roy/DiffLens-Engine) · [demo](https://difflens.roycarlous.com)
 
