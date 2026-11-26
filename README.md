@@ -93,14 +93,14 @@ evaluation script in its repository.
 
 An independent audit of the Census Bureau's Low Response Score against 2020 Census return rates on
 53,415 tracts. Six public Census Bureau files (451 MB) are checked against a SHA-256 manifest and
-joined in DuckDB SQL, with data-contract checks and a count of what each join keeps. Gradient
+combined in DuckDB SQL, with data-contract checks and a count of what each join keeps. Gradient
 boosting trained only on pre-2020 data (71,427 training tracts) had the lowest error, RMSE 5.05
 percentage points against 5.27 for the published score and 5.54 for the 2010 rate carried forward,
 but it did not clearly beat the published score: the 95% state-bootstrap interval for the
 difference is -0.78 to +0.14, and the gain disappears with New York left out. Random-fold
 cross-validation on 2010 data gave RMSE 4.12 and state-grouped folds 4.51; the real 2020 error was
 5.05. The documents are rendered from the results files, with a check in CI. No connection to the
-Census Bureau. 147 tests, 99% coverage.
+Census Bureau. 158 tests, 99% coverage.
 
 `Python` `DuckDB (SQL)` `pandas` `scikit-learn` `SHAP` `pytest` `GitHub Actions`
 
