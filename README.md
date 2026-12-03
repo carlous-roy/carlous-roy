@@ -35,10 +35,11 @@ instrument drivers behind Teradyne's IG-XL test platform. That software controll
 hardware, so bugs were expensive and I got good at tracing them, and I ended up owning the customer
 escalations the dashboards tracked.
 
-I finished my M.S. in Computer Science at Wright State University in August 2026 and I'm looking
-for a full-time role in data analysis, data science or software engineering.
+I finished my M.S. in Computer Science at Wright State University in August 2026, and I'm now a
+Data Analyst (Planner II) at the Maryland Department of Planning, in the State Data & Analysis
+Center.
 
-Open to relocation anywhere in the US. Reach me at **roy4edu@gmail.com**.
+Reach me at **roy4edu@gmail.com**.
 
 ---
 
